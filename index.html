@@ -3,211 +3,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Frostwood Labs | Product Studio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                        body: ['Inter', 'system-ui', 'sans-serif']
-                    },
-                    colors: {
-                        'neo-white': '#ffffff',
-                        'neo-black': '#1f2937',
-                        'neo-yellow': '#fcd34d',
-                        'neo-blue': '#60a5fa',
-                        'neo-pink': '#f87171',
-                        'neo-green': '#86efac',
-                        'neo-bg': '#f8fafc',
-                    },
-                    boxShadow: {
-                        'neo': '3px 3px 0px 0px #d1d5db',
-                        'neo-sm': '2px 2px 0px 0px #d1d5db',
-                        'neo-lg': '4px 4px 0px 0px #d1d5db',
-                    }
-                }
-            }
-        }
+    <title>Backend Engineering &amp; Product Studio | Frostwood Labs</title>
+    <meta name="description" content="One-person product studio with 18+ years of production experience. Backends, platforms, and tools for fintech, e-commerce, and data-heavy systems.">
+    <link rel="canonical" href="https://frostwoodlabs.com/">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#f8fafc">
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-var-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jetbrainsmono-var-latin.woff2" crossorigin>
+    <meta property="og:site_name" content="Frostwood Labs">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://frostwoodlabs.com/">
+    <meta property="og:title" content="Backend Engineering &amp; Product Studio | Frostwood Labs">
+    <meta property="og:description" content="One-person product studio with 18+ years of production experience. Backends, platforms, and tools for fintech, e-commerce, and data-heavy systems.">
+    <meta property="og:image" content="https://frostwoodlabs.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Frostwood Labs — Software that works.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://frostwoodlabs.com/og-image.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "@id": "https://frostwoodlabs.com/#org",
+      "name": "Frostwood Labs, LLC",
+      "url": "https://frostwoodlabs.com/",
+      "logo": "https://frostwoodlabs.com/apple-touch-icon.png",
+      "image": "https://frostwoodlabs.com/og-image.png",
+      "description": "One-person product studio building backends, platforms, and tools for fintech, e-commerce, and data-heavy systems.",
+      "email": "hello@frostwoodlabs.com",
+      "telephone": "+13074522403",
+      "address": {"@type": "PostalAddress", "streetAddress": "75 E 3rd St, Ste 7", "addressLocality": "Sheridan", "addressRegion": "WY", "postalCode": "82801", "addressCountry": "US"},
+      "founder": {"@type": "Person", "name": "Vladimir Ćirković", "sameAs": ["https://www.linkedin.com/in/vcirkovic/"]},
+      "sameAs": ["https://www.linkedin.com/in/vcirkovic/", "https://callerbooth.com"]
+    }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-          rel="stylesheet">
-    <style>
-        body {
-            background-color: #f8fafc;
-            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
-            background-size: 32px 32px;
-        }
-
-        .neo-card {
-            transition: all 0.15s ease;
-        }
-
-        .neo-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 4px 4px 0px 0px #d1d5db;
-        }
-
-        .neo-card:active {
-            transform: translateY(0);
-            box-shadow: 2px 2px 0px 0px #d1d5db;
-        }
-
-        .neo-button:active {
-            transform: translate(2px, 2px);
-            box-shadow: 0px 0px 0px 0px #d1d5db;
-        }
-
-        .marquee-container {
-            overflow: hidden;
-            white-space: nowrap;
-        }
-
-        .marquee-content {
-            display: inline-block;
-            animation: marquee 20s linear infinite;
-        }
-
-        @keyframes marquee {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-                transform: translateX(-50%);
-            }
-        }
-
-        /* Utility to hide views */
-        .view-section {
-            display: none;
-        }
-
-        .view-section.active {
-            display: block;
-        }
-    </style>
+    <script src="/assets/site.js" defer></script>
 </head>
 <body class="font-body text-neo-black overflow-x-hidden selection:bg-neo-pink selection:text-white flex flex-col min-h-screen">
+<a href="#main-content" class="skip-link">Skip to content</a>
 
-<!-- Navigation -->
-<nav class="fixed w-full top-0 z-50 bg-neo-white border-b border-gray-200 px-4 py-3 md:px-8">
+<nav class="fixed w-full top-0 z-50 bg-neo-white border-b border-gray-200 px-4 py-3 md:px-8" aria-label="Primary navigation">
     <div class="max-w-7xl mx-auto flex justify-between items-center">
-        <a href="#" onclick="navigateTo('home')" class="flex items-center gap-2 group">
+        <a href="/" class="flex items-center gap-2 group">
             <div class="w-8 h-8 bg-neo-black group-hover:bg-neo-blue transition-colors"></div>
-            <span class="font-sans text-xl md:text-2xl tracking-tighter uppercase">Frostwood<span
-                    class="text-neo-blue group-hover:text-neo-black">Labs</span></span>
+            <span class="font-sans text-xl md:text-2xl tracking-tighter uppercase">Frostwood<span class="text-blue-600 group-hover:text-neo-black">Labs</span></span>
         </a>
 
         <div class="hidden md:flex gap-6 items-center font-mono font-bold text-sm">
-            <a href="#home" onclick="navigateTo('home', 'capabilities'); return false;"
-               class="hover:bg-neo-yellow hover:underline decoration-4 decoration-neo-black px-2 py-1">Services</a>
-            <a href="#home" onclick="navigateTo('home', 'process'); return false;"
-               class="hover:bg-neo-green hover:underline decoration-4 decoration-neo-black px-2 py-1">Process</a>
-            <a href="#about" onclick="navigateTo('about')"
-               class="hover:bg-white hover:underline decoration-4 decoration-neo-black px-2 py-1">About</a>
+            <a href="/#capabilities" class="hover:bg-neo-yellow hover:underline decoration-4 decoration-neo-black px-2 py-1">Services</a>
+            <a href="/#process" class="hover:bg-neo-green hover:underline decoration-4 decoration-neo-black px-2 py-1">Process</a>
+            <a href="/about/" class="hover:bg-white hover:underline decoration-4 decoration-neo-black px-2 py-1">About</a>
 
-            <!-- Legal Dropdown (Upper Right Links) -->
             <div class="relative" id="legal-dropdown">
-                <button id="legal-toggle" aria-haspopup="true" aria-expanded="false"
-                        class="hover:bg-gray-200 px-2 py-1 flex items-center gap-2">
-                    Legal <i class="fa-solid fa-caret-down text-xs"></i>
+                <button id="legal-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="legal-menu" class="hover:bg-gray-200 px-2 py-1 flex items-center gap-2">
+                    Legal
+                    <svg class="w-3 h-3" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
                 </button>
-                <div id="legal-menu"
-                     class="absolute right-0 top-full mt-1 w-48 bg-white border border-gray-200 shadow-neo rounded-lg hidden">
-                    <a href="#terms" onclick="navigateTo('terms')"
-                       class="block px-4 py-2 hover:bg-neo-yellow border-b border-gray-100 rounded-t-lg">Terms of Service</a>
-                    <a href="#privacy" onclick="navigateTo('privacy')" class="block px-4 py-2 hover:bg-neo-green">Privacy
-                        Policy</a>
+                <div id="legal-menu" class="absolute right-0 top-full mt-1 w-48 bg-white border border-gray-200 shadow-neo rounded-lg hidden">
+                    <a href="/terms/" class="block px-4 py-2 hover:bg-neo-yellow border-b border-gray-100 rounded-t-lg">Terms of Service</a>
+                    <a href="/privacy/" class="block px-4 py-2 hover:bg-neo-green">Privacy Policy</a>
                 </div>
             </div>
 
-            <a href="#home" onclick="navigateTo('home', 'contact'); return false;"
-               class="neo-button bg-neo-pink border-2 border-neo-black shadow-neo-sm px-6 py-2 text-white uppercase hover:bg-red-500 transition-none">
-                Get in Touch
-            </a>
+            <a href="/#contact" class="neo-button bg-red-600 border-2 border-neo-black shadow-neo-sm px-6 py-2 text-white uppercase hover:bg-red-700 transition-none">Get in Touch</a>
         </div>
 
-        <!-- Mobile Menu Button -->
-        <button class="md:hidden font-bold border-2 border-neo-black p-2 bg-neo-yellow shadow-neo-sm active:shadow-none active:translate-x-[3px] active:translate-y-[3px]"
-                onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
-            <i class="fa-solid fa-bars"></i>
+        <button id="mobile-menu-toggle" type="button" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden font-bold border-2 border-neo-black p-2 bg-neo-yellow shadow-neo-sm active:shadow-none active:translate-x-[3px] active:translate-y-[3px]">
+            <svg class="w-5 h-5" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
         </button>
     </div>
 
-    <!-- Mobile Menu Dropdown -->
-    <div id="mobile-menu"
-         class="hidden absolute top-full left-0 w-full bg-neo-white border-b border-gray-200 p-4 flex flex-col gap-4 font-mono font-bold shadow-neo-lg">
-        <a href="#home" onclick="navigateTo('home', 'capabilities'); toggleMobileMenu(); return false;"
-           class="block p-2 border-2 border-transparent hover:border-neo-black hover:bg-neo-yellow">Services</a>
-        <a href="#home" onclick="navigateTo('home', 'process'); toggleMobileMenu(); return false;"
-           class="block p-2 border-2 border-transparent hover:border-neo-black hover:bg-neo-green">Process</a>
-        <a href="#about" onclick="navigateTo('about'); toggleMobileMenu();"
-           class="block p-2 border-2 border-transparent hover:border-neo-black hover:bg-white">About</a>
+    <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-neo-white border-b border-gray-200 p-4 flex flex-col gap-4 font-mono font-bold shadow-neo-lg">
+        <a href="/#capabilities" class="block p-2 border-2 border-transparent hover:border-neo-black hover:bg-neo-yellow">Services</a>
+        <a href="/#process" class="block p-2 border-2 border-transparent hover:border-neo-black hover:bg-neo-green">Process</a>
+        <a href="/about/" class="block p-2 border-2 border-transparent hover:border-neo-black hover:bg-white">About</a>
         <div class="border-t-2 border-dashed border-neo-black my-1"></div>
-        <a href="#terms" onclick="navigateTo('terms'); toggleMobileMenu()"
-           class="block p-2 text-sm text-gray-600 hover:text-black hover:underline">Terms of Service</a>
-        <a href="#privacy" onclick="navigateTo('privacy'); toggleMobileMenu()"
-           class="block p-2 text-sm text-gray-600 hover:text-black hover:underline">Privacy Policy</a>
-        <a href="#home" onclick="navigateTo('home', 'contact'); toggleMobileMenu(); return false;"
-           class="block p-2 bg-neo-pink border-2 border-neo-black shadow-neo-sm text-center text-white mt-2">Get in
-            Touch</a>
+        <a href="/terms/" class="block p-2 text-sm text-gray-600 hover:text-black hover:underline">Terms of Service</a>
+        <a href="/privacy/" class="block p-2 text-sm text-gray-600 hover:text-black hover:underline">Privacy Policy</a>
+        <a href="/#contact" class="block p-2 bg-red-600 hover:bg-red-700 border-2 border-neo-black shadow-neo-sm text-center text-white mt-2">Get in Touch</a>
     </div>
 </nav>
 
-<!-- MAIN HOME VIEW -->
-<div id="view-home" class="view-section active pt-20">
-    <!-- Hero Section -->
+<main id="main-content" class="pt-20">
     <header class="relative py-20 px-4 md:px-8 max-w-7xl mx-auto">
         <div class="max-w-3xl space-y-6">
-                <div class="inline-block bg-neo-yellow border border-gray-300 shadow-neo-sm px-4 py-1 font-mono font-bold text-xs md:text-sm uppercase transform -rotate-1 rounded">
-                    Product Studio & Engineering
-                </div>
-                <h1 class="font-sans text-5xl md:text-7xl lg:text-8xl leading-[0.9] tracking-tighter">
-                    SOFTWARE <br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-neo-blue to-neo-pink">THAT WORKS.</span>
-                </h1>
-                <p class="font-mono text-lg md:text-xl max-w-2xl bg-white border-l-4 border-neo-blue pl-4 py-2 rounded-r">
-                    I build backends, platforms, and tools for companies that need things to actually work in
-                    production. Mostly fintech, e-commerce, and data-heavy systems.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                    <a href="#home" onclick="navigateTo('home', 'contact'); return false;"
-                       class="neo-button text-center bg-neo-black text-neo-white border-2 border-gray-400 shadow-neo px-8 py-4 font-sans text-xl hover:bg-gray-700 rounded-lg">
-                        Start A Project
-                    </a>
-                    <a href="#home" onclick="navigateTo('home', 'capabilities'); return false;"
-                       class="neo-button text-center bg-white text-neo-black border-2 border-gray-300 shadow-neo px-8 py-4 font-sans text-xl hover:bg-gray-50 rounded-lg">
-                        See Services
-                    </a>
-                </div>
+            <div class="inline-block bg-neo-yellow border border-gray-300 shadow-neo-sm px-4 py-1 font-mono font-bold text-xs md:text-sm uppercase transform -rotate-1 rounded">
+                Product Studio &amp; Engineering
+            </div>
+            <h1 class="font-sans text-5xl md:text-7xl lg:text-8xl leading-[0.9] tracking-tighter">
+                SOFTWARE <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-red-600">THAT WORKS.</span>
+            </h1>
+            <p class="font-mono text-lg md:text-xl max-w-2xl bg-white border-l-4 border-neo-blue pl-4 py-2 rounded-r">
+                I build backends, platforms, and tools for companies that need things to actually work in
+                production. Mostly fintech, e-commerce, and data-heavy systems.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                <a href="#contact" class="neo-button text-center bg-neo-black text-neo-white border-2 border-gray-400 shadow-neo px-8 py-4 font-sans text-xl hover:bg-gray-700 rounded-lg">Start A Project</a>
+                <a href="#capabilities" class="neo-button text-center bg-white text-neo-black border-2 border-gray-300 shadow-neo px-8 py-4 font-sans text-xl hover:bg-gray-50 rounded-lg">See Services</a>
+            </div>
         </div>
     </header>
 
-    <!-- Stats Bar -->
     <section class="border-y border-gray-200 bg-neo-white overflow-hidden py-6">
         <div class="max-w-7xl mx-auto px-4 flex justify-center font-mono">
             <div class="flex flex-col md:flex-row items-start md:items-center gap-8 md:gap-48">
                 <div class="flex items-center gap-4">
-                    <span class="text-4xl font-sans text-neo-blue">~6</span>
+                    <span class="text-4xl font-sans text-blue-600">~6</span>
                     <div>
                         <div class="font-bold uppercase text-gray-700">Weeks</div>
                         <div class="text-xs text-gray-500">Typical time to first release</div>
                     </div>
                 </div>
                 <div class="flex items-center gap-4">
-                    <span class="text-4xl font-sans text-neo-pink">18+</span>
+                    <span class="text-4xl font-sans text-red-600">18+</span>
                     <div>
                         <div class="font-bold uppercase text-gray-700">Years</div>
                         <div class="text-xs text-gray-500">Writing production code</div>
                     </div>
                 </div>
                 <div class="flex items-center gap-4">
-                    <span class="text-4xl font-sans text-neo-yellow">48hr</span>
+                    <span class="text-4xl font-sans text-amber-600">48hr</span>
                     <div>
                         <div class="font-bold uppercase text-gray-700">Response</div>
                         <div class="text-xs text-gray-500">Usually faster</div>
@@ -217,27 +137,22 @@
         </div>
     </section>
 
-    <!-- Marquee -->
-    <div class="bg-gray-800 text-gray-300 py-3 font-mono font-bold uppercase text-sm overflow-hidden">
-        <div class="marquee-container">
-            <div class="marquee-content">
-                Go • Java • Scala • Kotlin • TypeScript • PostgreSQL • Kafka • Kubernetes • AWS • GCP •
-                Go • Java • Scala • Kotlin • TypeScript • PostgreSQL • Kafka • Kubernetes • AWS • GCP •
+    <div class="bg-gray-800 text-gray-300 py-3 font-mono font-bold uppercase text-sm overflow-hidden flex items-center gap-3">
+        <div class="marquee-container flex-1">
+            <div id="marquee-track" class="marquee-content">
+                <span class="inline-block pr-8">Go • Java • Scala • Kotlin • TypeScript • PostgreSQL • Kafka • Kubernetes • AWS • GCP •</span>
+                <span class="inline-block pr-8" aria-hidden="true">Go • Java • Scala • Kotlin • TypeScript • PostgreSQL • Kafka • Kubernetes • AWS • GCP •</span>
             </div>
         </div>
+        <button id="marquee-toggle" type="button" aria-pressed="false" aria-label="Pause animation" class="mr-4 min-w-8 border border-gray-500 rounded px-2 py-1 text-white hover:bg-gray-700">⏸</button>
     </div>
 
-    <!-- Venture Studio / Own Products Section -->
     <section class="py-16 px-4 md:px-8 max-w-7xl mx-auto">
         <div class="bg-gray-800 text-neo-white border border-gray-600 shadow-neo p-8 md:p-12 relative overflow-hidden rounded-2xl">
-            <!-- decorative background element -->
             <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-neo-pink rounded-full mix-blend-exclusion opacity-30"></div>
-
             <div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
                 <div>
-                    <div class="inline-block bg-neo-pink text-gray-800 border border-gray-500 px-3 py-1 font-mono font-bold text-xs uppercase mb-4 rounded">
-                        How I work
-                    </div>
+                    <div class="inline-block bg-neo-pink text-gray-800 border border-gray-500 px-3 py-1 font-mono font-bold text-xs uppercase mb-4 rounded">How I work</div>
                     <h2 class="font-sans text-4xl md:text-5xl uppercase mb-6 leading-tight">
                         I also run <br>
                         <span class="text-neo-yellow">my own products.</span>
@@ -253,20 +168,17 @@
                 </div>
                 <div class="space-y-4 font-mono">
                     <div class="bg-gray-900 p-4 border-l-4 border-neo-green group hover:bg-gray-800 transition-colors">
-                        <h4 class="font-bold text-neo-green text-lg uppercase mb-1 group-hover:translate-x-1 transition-transform">
-                            Same infrastructure</h4>
+                        <h3 class="font-bold text-neo-green text-lg uppercase mb-1 group-hover:translate-x-1 transition-transform">Same infrastructure</h3>
                         <p class="text-sm text-gray-400">The tools and patterns I use for clients are the same ones
                             running my own products.</p>
                     </div>
                     <div class="bg-gray-900 p-4 border-l-4 border-neo-blue group hover:bg-gray-800 transition-colors">
-                        <h4 class="font-bold text-neo-blue text-lg uppercase mb-1 group-hover:translate-x-1 transition-transform">
-                            Production experience</h4>
+                        <h3 class="font-bold text-neo-blue text-lg uppercase mb-1 group-hover:translate-x-1 transition-transform">Production experience</h3>
                         <p class="text-sm text-gray-400">I've dealt with the 2 AM alerts, the billing edge cases, the
                             migrations. It informs how I build.</p>
                     </div>
                     <div class="bg-gray-900 p-4 border-l-4 border-neo-yellow group hover:bg-gray-800 transition-colors">
-                        <h4 class="font-bold text-neo-yellow text-lg uppercase mb-1 group-hover:translate-x-1 transition-transform">
-                            Long-term thinking</h4>
+                        <h3 class="font-bold text-neo-yellow text-lg uppercase mb-1 group-hover:translate-x-1 transition-transform">Long-term thinking</h3>
                         <p class="text-sm text-gray-400">I write code that I'll have to maintain later. That changes how
                             you approach things.</p>
                     </div>
@@ -275,45 +187,37 @@
         </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-16 px-4 md:px-8 max-w-7xl mx-auto">
+    <section id="projects" class="scroll-mt-24 py-16 px-4 md:px-8 max-w-7xl mx-auto">
         <div class="mb-12 border-l-4 border-neo-pink pl-6">
             <h2 class="font-sans text-4xl md:text-6xl uppercase mb-2">Projects</h2>
             <p class="font-mono text-lg text-gray-600">Products I've built and operate.</p>
         </div>
-
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <a href="https://callerbooth.com" target="_blank" rel="noopener"
-               class="bg-white border border-gray-200 shadow-neo p-6 flex flex-col justify-between neo-card group rounded-xl">
+            <a href="https://callerbooth.com" target="_blank" rel="noopener" class="bg-white border border-gray-200 shadow-neo p-6 flex flex-col justify-between neo-card group rounded-xl">
                 <div>
                     <div class="w-12 h-12 mb-4 flex items-center justify-center">
-                        <img src="callerbooth-logo.svg" alt="CallerBooth" class="w-full h-full object-contain">
+                        <img src="/callerbooth-logo.svg" alt="" class="w-full h-full object-contain">
                     </div>
                     <h3 class="font-sans text-2xl uppercase mb-3 leading-tight">CallerBooth</h3>
                     <p class="font-mono text-sm leading-relaxed text-gray-600">Browser-first VoIP with smart voicemail and AI transcription.</p>
                 </div>
                 <div class="mt-6 pt-4 border-t border-gray-200 flex items-center justify-between">
                     <span class="text-xs font-bold bg-gray-100 px-2 py-1 rounded">SaaS</span>
-                    <span class="text-xs font-mono text-neo-blue group-hover:translate-x-1 transition-transform">callerbooth.com →</span>
+                    <span class="text-xs font-mono text-blue-700 group-hover:translate-x-1 transition-transform">callerbooth.com →</span>
                 </div>
             </a>
         </div>
     </section>
 
-    <!-- Services / Focus Areas -->
-    <section id="capabilities" class="py-20 px-4 md:px-8 max-w-7xl mx-auto">
+    <section id="capabilities" class="scroll-mt-24 py-20 px-4 md:px-8 max-w-7xl mx-auto">
         <div class="mb-12 border-l-4 border-neo-blue pl-6">
             <h2 class="font-sans text-4xl md:text-6xl uppercase mb-2">What I Do</h2>
             <p class="font-mono text-lg text-gray-600">The areas where I have the most experience and can be most useful.</p>
         </div>
-
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Cards -->
             <div class="bg-white border border-gray-200 shadow-neo p-6 flex flex-col justify-between neo-card group rounded-xl">
                 <div>
-                    <div class="bg-gray-700 text-white w-10 h-10 flex items-center justify-center font-mono font-bold text-lg mb-4 group-hover:bg-neo-yellow group-hover:text-gray-800 transition-colors rounded-lg">
-                        01
-                    </div>
+                    <div class="bg-gray-700 text-white w-10 h-10 flex items-center justify-center font-mono font-bold text-lg mb-4 group-hover:bg-neo-yellow group-hover:text-gray-800 transition-colors rounded-lg">01</div>
                     <h3 class="font-sans text-xl uppercase mb-3 leading-tight">Backend Systems</h3>
                     <p class="font-mono text-sm leading-relaxed text-gray-600">APIs, event-driven architectures, and data pipelines. I
                         focus on systems that need to handle real load and stay maintainable over time.</p>
@@ -325,9 +229,7 @@
             </div>
             <div class="bg-white border border-gray-200 shadow-neo p-6 flex flex-col justify-between neo-card group rounded-xl">
                 <div>
-                    <div class="bg-gray-700 text-white w-10 h-10 flex items-center justify-center font-mono font-bold text-lg mb-4 group-hover:bg-neo-pink group-hover:text-gray-800 transition-colors rounded-lg">
-                        02
-                    </div>
+                    <div class="bg-gray-700 text-white w-10 h-10 flex items-center justify-center font-mono font-bold text-lg mb-4 group-hover:bg-neo-pink group-hover:text-gray-800 transition-colors rounded-lg">02</div>
                     <h3 class="font-sans text-xl uppercase mb-3 leading-tight">Web Applications</h3>
                     <p class="font-mono text-sm leading-relaxed text-gray-600">Full-stack development when needed. Clean interfaces
                         that work well and don't frustrate users.</p>
@@ -339,9 +241,7 @@
             </div>
             <div class="bg-white border border-gray-200 shadow-neo p-6 flex flex-col justify-between neo-card group rounded-xl">
                 <div>
-                    <div class="bg-gray-700 text-white w-10 h-10 flex items-center justify-center font-mono font-bold text-lg mb-4 group-hover:bg-neo-blue transition-colors rounded-lg">
-                        03
-                    </div>
+                    <div class="bg-gray-700 text-white w-10 h-10 flex items-center justify-center font-mono font-bold text-lg mb-4 group-hover:bg-neo-blue transition-colors rounded-lg">03</div>
                     <h3 class="font-sans text-xl uppercase mb-3 leading-tight">Mobile Apps</h3>
                     <p class="font-mono text-sm leading-relaxed text-gray-600">iOS and Android development. Cross-platform when it
                         makes sense, native when it matters.</p>
@@ -353,10 +253,8 @@
             </div>
             <div class="bg-white border border-gray-200 shadow-neo p-6 flex flex-col justify-between neo-card group rounded-xl">
                 <div>
-                    <div class="bg-gray-700 text-white w-10 h-10 flex items-center justify-center font-mono font-bold text-lg mb-4 group-hover:bg-neo-green group-hover:text-gray-800 transition-colors rounded-lg">
-                        04
-                    </div>
-                    <h3 class="font-sans text-xl uppercase mb-3 leading-tight">Data & Infrastructure</h3>
+                    <div class="bg-gray-700 text-white w-10 h-10 flex items-center justify-center font-mono font-bold text-lg mb-4 group-hover:bg-neo-green group-hover:text-gray-800 transition-colors rounded-lg">04</div>
+                    <h3 class="font-sans text-xl uppercase mb-3 leading-tight">Data &amp; Infrastructure</h3>
                     <p class="font-mono text-sm leading-relaxed text-gray-600">Cloud infrastructure, data pipelines, observability.
                         The unglamorous work that keeps everything running.</p>
                 </div>
@@ -367,9 +265,7 @@
             </div>
             <div class="bg-white border border-gray-200 shadow-neo p-6 flex flex-col justify-between neo-card group rounded-xl">
                 <div>
-                    <div class="bg-gray-700 text-white w-10 h-10 flex items-center justify-center font-mono font-bold text-lg mb-4 group-hover:bg-neo-yellow group-hover:text-gray-800 transition-colors rounded-lg">
-                        05
-                    </div>
+                    <div class="bg-gray-700 text-white w-10 h-10 flex items-center justify-center font-mono font-bold text-lg mb-4 group-hover:bg-neo-yellow group-hover:text-gray-800 transition-colors rounded-lg">05</div>
                     <h3 class="font-sans text-xl uppercase mb-3 leading-tight">Technical Consulting</h3>
                     <p class="font-mono text-sm leading-relaxed text-gray-600">Architecture reviews, due diligence, helping teams get
                         unstuck. Sometimes an outside perspective helps.</p>
@@ -383,19 +279,14 @@
                 <h3 class="font-sans text-2xl uppercase mb-4">Something else?</h3>
                 <p class="font-mono text-sm mb-6 text-gray-700">If your project doesn't fit neatly into these categories, let's talk
                     anyway. I'm happy to discuss whether I can help.</p>
-                <a href="#home" onclick="navigateTo('home', 'contact'); return false;"
-                   class="w-full bg-gray-800 text-white font-bold py-3 hover:bg-gray-700 transition-colors uppercase rounded-lg">
-                    Contact Me
-                </a>
+                <a href="#contact" class="w-full bg-gray-800 text-white font-bold py-3 hover:bg-gray-700 transition-colors uppercase rounded-lg">Contact Me</a>
             </div>
         </div>
     </section>
 
-    <!-- Process Section -->
-    <section id="process" class="bg-gray-800 text-neo-white py-20">
+    <section id="process" class="scroll-mt-24 bg-gray-800 text-neo-white py-20">
         <div class="max-w-7xl mx-auto px-4 md:px-8">
             <h2 class="font-sans text-4xl md:text-5xl uppercase mb-12 text-center text-neo-yellow">How Projects Work</h2>
-
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="p-8 bg-gray-700/50 hover:bg-gray-700 transition-colors rounded-xl">
                     <div class="text-neo-pink font-sans text-5xl mb-4">01</div>
@@ -422,554 +313,52 @@
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 px-4 md:px-8 max-w-5xl mx-auto">
+    <section id="contact" class="scroll-mt-24 py-20 px-4 md:px-8 max-w-5xl mx-auto">
         <div class="bg-white border border-gray-200 shadow-neo-lg p-8 md:p-12 text-center rounded-2xl">
             <div class="max-w-3xl mx-auto">
-                <h2 class="font-sans text-4xl md:text-5xl uppercase mb-6 leading-none">
-                    Have a <br> <span class="bg-neo-yellow px-2 rounded">project in mind?</span>
-                </h2>
-                <p class="font-mono text-lg mb-10 text-gray-600">
-                    Tell me what you're working on. I typically respond within a day.
-                </p>
-
+                <h2 class="font-sans text-4xl md:text-5xl uppercase mb-6 leading-none">Have a <br> <span class="bg-neo-yellow px-2 rounded">project in mind?</span></h2>
+                <p class="font-mono text-lg mb-10 text-gray-600">Tell me what you're working on. I typically respond within a day.</p>
                 <div class="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-12 font-mono">
-                    <a href="mailto:hello@frostwoodlabs.com"
-                       class="flex items-center gap-3 text-lg hover:text-neo-blue group">
-                        <div class="w-12 h-12 border border-gray-200 bg-neo-pink flex items-center justify-center text-white shadow-neo-sm group-hover:-translate-y-1 transition-transform rounded-xl">
-                            <i class="fa-solid fa-envelope"></i>
+                    <a href="mailto:hello@frostwoodlabs.com" class="flex items-center gap-3 text-lg hover:text-neo-blue group">
+                        <div class="w-12 h-12 border border-gray-200 bg-red-600 flex items-center justify-center text-white shadow-neo-sm group-hover:-translate-y-1 transition-transform rounded-xl">
+                            <svg class="w-5 h-5" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"></path><path d="m4 6 8 7 8-7"></path></svg>
                         </div>
                         <span class="break-all font-bold">hello@frostwoodlabs.com</span>
                     </a>
                     <a href="tel:+13074522403" class="flex items-center gap-3 text-lg hover:text-neo-green group">
-                        <div class="w-12 h-12 border border-gray-200 bg-neo-blue flex items-center justify-center text-white shadow-neo-sm group-hover:-translate-y-1 transition-transform rounded-xl">
-                            <i class="fa-solid fa-phone"></i>
+                        <div class="w-12 h-12 border border-gray-200 bg-blue-600 flex items-center justify-center text-white shadow-neo-sm group-hover:-translate-y-1 transition-transform rounded-xl">
+                            <svg class="w-5 h-5" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92z"></path></svg>
                         </div>
-                        <span class="font-bold">+1 (307) 452-2403</span>
+                        <span class="font-bold">+1&nbsp;(307)&nbsp;452&#8209;2403</span>
                     </a>
                 </div>
             </div>
         </div>
     </section>
-</div>
+</main>
 
-<!-- About Section -->
-<div id="view-about" class="view-section pt-24 pb-20 px-4 md:px-8">
-    <div class="max-w-6xl mx-auto space-y-12">
-        <div class="grid md:grid-cols-12 gap-8 items-start">
-            <div class="md:col-span-5 bg-white border-4 border-neo-black shadow-neo-lg p-8 space-y-5 neo-card">
-                <div class="inline-block bg-neo-pink border-2 border-neo-black px-4 py-1 font-mono font-bold text-xs uppercase transform -rotate-2">
-                    About
-                </div>
-                <h1 class="font-sans text-4xl md:text-5xl uppercase leading-tight">Vladimir Ćirković</h1>
-                <p class="font-mono text-sm text-gray-700">
-                    Backend engineer. I've spent most of my career building systems where reliability actually matters.
-                </p>
-                <div class="space-y-3 font-mono text-sm">
-                    <div class="flex items-center gap-3">
-                        <i class="fa-solid fa-location-dot text-neo-blue"></i>
-                        <span>Wyoming, USA · Remote</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <i class="fa-solid fa-briefcase text-neo-green"></i>
-                        <span>Backend, distributed systems, technical leadership</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <i class="fa-solid fa-graduation-cap text-neo-pink"></i>
-                        <span>MSc Informatics - University of Belgrade</span>
-                    </div>
-                </div>
-                <div class="flex flex-wrap gap-3 pt-2">
-                    <a href="mailto:hello@frostwoodlabs.com"
-                       class="neo-button bg-neo-black text-white border-2 border-neo-black shadow-neo-sm px-4 py-2 flex items-center gap-2">
-                        <i class="fa-solid fa-envelope"></i>Email
-                    </a>
-                    <a href="tel:+13074522403"
-                       class="neo-button bg-white text-neo-black border-2 border-neo-black shadow-neo-sm px-4 py-2 flex items-center gap-2">
-                        <i class="fa-solid fa-phone"></i>Call
-                    </a>
-                    <a href="https://www.linkedin.com/in/vcirkovic/" target="_blank" rel="noopener"
-                       class="neo-button bg-neo-blue text-white border-2 border-neo-black shadow-neo-sm px-4 py-2 flex items-center gap-2">
-                        <i class="fa-brands fa-linkedin"></i>LinkedIn
-                    </a>
-                </div>
-            </div>
-
-            <div class="md:col-span-7 space-y-6">
-                <div class="bg-neo-bg border-4 border-neo-black shadow-neo-lg p-6 md:p-8 space-y-4">
-                    <div class="inline-flex items-center gap-2 bg-neo-yellow border-2 border-neo-black px-3 py-1 font-mono font-bold text-xs uppercase">
-                        <i class="fa-solid fa-compass"></i> Background
-                    </div>
-                    <p class="font-mono text-base leading-relaxed">
-                        I've been writing production code for about 18 years, mostly in Go, Java, Scala, and Kotlin. The
-                        systems I work on typically involve Kafka, PostgreSQL, and cloud infrastructure (AWS, GCP,
-                        Kubernetes). I care about clean APIs, proper observability, and code that other people can
-                        actually maintain.
-                    </p>
-                    <p class="font-mono text-base leading-relaxed">
-                        Most of my experience is in fintech, e-commerce, and data-intensive applications. I've worked
-                        with product teams, finance teams, and ops; the work usually involves making billing, compliance,
-                        or data flows more reliable.
-                    </p>
-                    <div class="grid sm:grid-cols-1 gap-4 font-mono text-sm">
-                        <div class="bg-white border-2 border-neo-black shadow-neo-sm p-4 space-y-2">
-                            <div class="font-bold uppercase flex items-center gap-2">
-                                <span class="w-2 h-2 bg-neo-green inline-block"></span> Recent Work
-                            </div>
-                            <ul class="list-disc list-inside space-y-1">
-                                <li>BVNK - Event-driven crypto platform, audit-ready data infrastructure</li>
-                                <li>Vroom - Containerized backends, high-volume integrations</li>
-                                <li>RMS/Moody's - Risk modeling systems, event sourcing & CQRS</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="grid sm:grid-cols-3 gap-4 font-mono text-sm">
-                        <div class="bg-white border-2 border-neo-black shadow-neo-sm p-4 space-y-2">
-                            <div class="font-bold uppercase border-b-2 border-neo-black pb-1">Stack</div>
-                            <p>Go, Java, Scala, Kotlin, Spring Boot, Kafka, PostgreSQL, MySQL, Kubernetes, Docker.</p>
-                        </div>
-                        <div class="bg-white border-2 border-neo-black shadow-neo-sm p-4 space-y-2">
-                            <div class="font-bold uppercase border-b-2 border-neo-black pb-1">Domains</div>
-                            <p>Fintech, payments, crypto, e-commerce, gaming, real-time data processing.</p>
-                        </div>
-                        <div class="bg-white border-2 border-neo-black shadow-neo-sm p-4 space-y-2">
-                            <div class="font-bold uppercase border-b-2 border-neo-black pb-1">Approach</div>
-                            <p>I write tests, document decisions, and try to leave codebases better than I found them. I
-                                prefer working closely with teams rather than throwing things over a wall.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- TERMS OF SERVICE VIEW -->
-<div id="view-terms" class="view-section pt-28 pb-20 px-4 md:px-8">
-    <div class="max-w-4xl mx-auto bg-white border-4 border-neo-black shadow-neo-lg p-8 md:p-16">
-        <div class="inline-block bg-neo-yellow border-2 border-neo-black px-4 py-1 font-mono font-bold text-sm uppercase mb-6">
-            Legal Document
-        </div>
-        <h1 class="font-sans text-4xl md:text-6xl uppercase mb-4">Terms of Service</h1>
-        <p class="font-mono text-sm text-gray-500 mb-12 border-b-2 border-dashed border-neo-black pb-4">Last updated:
-            July 22, 2025</p>
-
-        <div class="font-mono space-y-12">
-            <section>
-                <h2 class="font-bold text-xl uppercase bg-neo-black text-white inline-block px-2 mb-4">1. Agreement to
-                    Terms</h2>
-                <p>By downloading, installing, or using Frostwood Labs, LLC's mobile applications and software products,
-                    you agree to be bound by these Terms of Service and acknowledge that you have read and understood
-                    our Privacy Policy.</p>
-            </section>
-
-            <section>
-                <h2 class="font-bold text-xl uppercase bg-neo-black text-white inline-block px-2 mb-4">2. Our Products
-                    and Services</h2>
-                <p class="mb-4">Frostwood Labs, LLC owns and operates mobile applications and software solutions,
-                    including but not limited to:</p>
-                <ul class="list-inside space-y-2 ml-4">
-                    <li class="flex items-start"><span class="mr-2">■</span> iOS mobile applications available on the
-                        App Store
-                    </li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Android mobile applications available on
-                        Google Play Store
-                    </li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Web-based software applications and
-                        platforms
-                    </li>
-                    <li class="flex items-start"><span class="mr-2">■</span> SaaS (Software as a Service) solutions</li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Analytics and productivity tools</li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Digital platforms and online services</li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Associated APIs and developer tools</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2 class="font-bold text-xl uppercase bg-neo-black text-white inline-block px-2 mb-4">3. Intellectual
-                    Property Rights</h2>
-                <p class="mb-4">All intellectual property rights in our applications and services belong to Frostwood
-                    Labs, LLC:</p>
-                <ul class="list-inside space-y-2 ml-4">
-                    <li class="flex items-start"><span class="mr-2">■</span> All mobile applications, software, and
-                        digital products are owned by Frostwood Labs, LLC
-                    </li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Users receive a limited, non-exclusive
-                        license to use our applications according to these terms
-                    </li>
-                    <li class="flex items-start"><span class="mr-2">■</span> All source code, algorithms, designs, and
-                        proprietary technology remain our exclusive property
-                    </li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Trademarks, logos, and brand elements are
-                        protected intellectual property of Frostwood Labs, LLC
-                    </li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Users may not reverse engineer, modify, or
-                        redistribute our applications
-                    </li>
-                </ul>
-            </section>
-
-            <section>
-                <h2 class="font-bold text-xl uppercase bg-neo-black text-white inline-block px-2 mb-4">4. Payment and
-                    Subscriptions</h2>
-                <p class="mb-4">Our applications may offer paid features, subscriptions, or in-app purchases:</p>
-                <ul class="list-inside space-y-2 ml-4">
-                    <li class="flex items-start"><span class="mr-2">■</span> All payments are processed through Apple
-                        App Store, Google Play Store, or our secure payment systems
-                    </li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Subscription fees are charged automatically
-                        according to your chosen plan
-                    </li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Prices are quoted in your local currency or
-                        USD as specified in the app
-                    </li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Refunds are handled according to Apple App
-                        Store and Google Play Store policies
-                    </li>
-                    <li class="flex items-start"><span class="mr-2">■</span> You may cancel subscriptions at any time
-                        through your device settings or our platform
-                    </li>
-                </ul>
-            </section>
-
-            <section>
-                <h2 class="font-bold text-xl uppercase bg-neo-black text-white inline-block px-2 mb-4">5. User
-                    Responsibilities</h2>
-                <p class="mb-4">When using our applications and services, you agree to:</p>
-                <ul class="list-inside space-y-2 ml-4">
-                    <li class="flex items-start"><span class="mr-2">■</span> Provide accurate information when required
-                    </li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Maintain the security of your account
-                        credentials
-                    </li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Use our applications only for lawful
-                        purposes
-                    </li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Not attempt to circumvent any security
-                        features
-                    </li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Comply with all applicable laws and
-                        regulations
-                    </li>
-                </ul>
-            </section>
-
-            <section>
-                <h2 class="font-bold text-xl uppercase bg-neo-black text-white inline-block px-2 mb-4">6. Limitation of
-                    Liability</h2>
-                <p>To the maximum extent permitted by law, Frostwood Labs, LLC shall not be liable for any indirect,
-                    incidental, special, consequential, or punitive damages resulting from your use of our applications
-                    or services.</p>
-            </section>
-
-            <section>
-                <h2 class="font-bold text-xl uppercase bg-neo-black text-white inline-block px-2 mb-4">7. Governing
-                    Law</h2>
-                <p>These Terms shall be governed by and construed in accordance with the laws of the State of Wyoming,
-                    United States, without regard to its conflict of law provisions.</p>
-            </section>
-
-            <section>
-                <h2 class="font-bold text-xl uppercase bg-neo-black text-white inline-block px-2 mb-4">8. Contact
-                    Information</h2>
-                <div class="bg-neo-bg p-4 border-2 border-neo-black">
-                    <p class="mb-2">For questions about these Terms, please contact us at:</p>
-                    <p><strong>Business email:</strong> hello@frostwoodlabs.com</p>
-                    <p><strong>Business phone:</strong> +1 (307) 452-2403</p>
-                    <p><strong>Registered Office:</strong> 75 E 3rd St, Ste 7, Sheridan, WY 82801</p>
-                </div>
-            </section>
-        </div>
-    </div>
-</div>
-
-<!-- PRIVACY POLICY VIEW -->
-<div id="view-privacy" class="view-section pt-28 pb-20 px-4 md:px-8">
-    <div class="max-w-4xl mx-auto bg-white border-4 border-neo-black shadow-neo-lg p-8 md:p-16">
-        <div class="inline-block bg-neo-green border-2 border-neo-black px-4 py-1 font-mono font-bold text-sm uppercase mb-6">
-            Legal Document
-        </div>
-        <h1 class="font-sans text-4xl md:text-6xl uppercase mb-4">Privacy Policy</h1>
-        <p class="font-mono text-sm text-gray-500 mb-12 border-b-2 border-dashed border-neo-black pb-4">Last updated:
-            July 22, 2025</p>
-
-        <div class="font-mono space-y-12">
-            <section>
-                <h2 class="font-bold text-xl uppercase bg-neo-black text-white inline-block px-2 mb-4">1.
-                    Introduction</h2>
-                <p>Frostwood Labs, LLC ("we," "our," or "us") respects your privacy. This Privacy Policy explains how we
-                    collect, use, disclose, and safeguard your information when you use our mobile applications,
-                    websites, and services.</p>
-            </section>
-
-            <section>
-                <h2 class="font-bold text-xl uppercase bg-neo-black text-white inline-block px-2 mb-4">2. Information We
-                    Collect</h2>
-                <div class="grid md:grid-cols-2 gap-4">
-                    <div class="bg-neo-bg p-4 border-2 border-neo-black">
-                        <h3 class="font-bold uppercase mb-2">Personal Information</h3>
-                        <ul class="text-sm space-y-1">
-                            <li>■ Name and email address</li>
-                            <li>■ Payment information</li>
-                            <li>■ Device identifiers</li>
-                            <li>■ Usage data and analytics</li>
-                        </ul>
-                    </div>
-                    <div class="bg-neo-bg p-4 border-2 border-neo-black">
-                        <h3 class="font-bold uppercase mb-2">Automatically Collected</h3>
-                        <ul class="text-sm space-y-1">
-                            <li>■ Device type and OS version</li>
-                            <li>■ App usage patterns</li>
-                            <li>■ Crash reports</li>
-                            <li>■ Performance data</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <section>
-                <h2 class="font-bold text-xl uppercase bg-neo-black text-white inline-block px-2 mb-4">3. How We Use
-                    Your Information</h2>
-                <ul class="list-inside space-y-2 ml-4">
-                    <li class="flex items-start"><span class="mr-2">■</span> Provide and maintain our services</li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Process transactions and send related
-                        information
-                    </li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Send promotional communications (with your
-                        consent)
-                    </li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Analyze usage to improve our applications
-                    </li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Detect and prevent fraud or abuse</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2 class="font-bold text-xl uppercase bg-neo-black text-white inline-block px-2 mb-4">4. Data
-                    Sharing</h2>
-                <p class="mb-4">We may share your information with:</p>
-                <ul class="list-inside space-y-2 ml-4">
-                    <li class="flex items-start"><span class="mr-2">■</span> Service providers who assist our operations
-                    </li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Analytics partners (in anonymized form)
-                    </li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Legal authorities when required by law</li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Business partners with your explicit
-                        consent
-                    </li>
-                </ul>
-            </section>
-
-            <section>
-                <h2 class="font-bold text-xl uppercase bg-neo-black text-white inline-block px-2 mb-4">5. Data
-                    Security</h2>
-                <p>We implement appropriate technical and organizational measures to protect your personal information.
-                    However, no method of transmission over the Internet is 100% secure.</p>
-            </section>
-
-            <section>
-                <h2 class="font-bold text-xl uppercase bg-neo-black text-white inline-block px-2 mb-4">6. Your
-                    Rights</h2>
-                <p class="mb-4">Depending on your location, you may have the right to:</p>
-                <ul class="list-inside space-y-2 ml-4">
-                    <li class="flex items-start"><span class="mr-2">■</span> Access your personal data</li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Correct inaccurate data</li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Request data deletion</li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Object to data processing</li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Request data portability</li>
-                    <li class="flex items-start"><span class="mr-2">■</span> Withdraw consent</li>
-                </ul>
-            </section>
-
-            <section>
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div>
-                        <h2 class="font-bold text-xl uppercase bg-neo-black text-white inline-block px-2 mb-4">7. Data
-                            Retention</h2>
-                        <p>We retain your data for as long as necessary to provide our services. When data is no longer
-                            needed, it is securely deleted or anonymized.</p>
-                    </div>
-                    <div>
-                        <h2 class="font-bold text-xl uppercase bg-neo-black text-white inline-block px-2 mb-4">8.
-                            International Transfers</h2>
-                        <p>Your data may be processed in countries outside your home country. We ensure appropriate
-                            safeguards are in place.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section>
-                <h2 class="font-bold text-xl uppercase bg-neo-black text-white inline-block px-2 mb-4">9-11. Cookies,
-                    Children & Changes</h2>
-                <p class="mb-2"><strong>Cookies:</strong> We use cookies to improve experience. You can control
-                    preferences in browser settings.</p>
-                <p class="mb-2"><strong>Children:</strong> Services not directed to under 13. We do not knowingly
-                    collect data from children.</p>
-                <p><strong>Changes:</strong> We may update this policy. Material changes will be notified via website or
-                    email.</p>
-            </section>
-
-            <section>
-                <h2 class="font-bold text-xl uppercase bg-neo-black text-white inline-block px-2 mb-4">12. Contact
-                    Us</h2>
-                <div class="bg-neo-bg p-4 border-2 border-neo-black">
-                    <p>For privacy-related inquiries:</p>
-                    <p><strong>Business email:</strong> hello@frostwoodlabs.com</p>
-                    <p><strong>Business phone:</strong> +1 (307) 452-2403</p>
-                    <p><strong>Registered Office:</strong> 75 E 3rd St, Ste 7, Sheridan, WY 82801</p>
-                </div>
-            </section>
-        </div>
-    </div>
-</div>
-
-<!-- Footer -->
 <footer class="bg-neo-white border-t border-gray-200 pt-12 pb-6 px-4 mt-auto">
     <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 mb-12 font-mono">
         <div class="col-span-2">
             <div class="font-sans text-2xl uppercase mb-4">Frostwood Labs, LLC</div>
-            <p class="text-sm max-w-xs mb-4">
-                Registered Office:<br>
-                75 E 3rd St, Ste 7<br>
-                Sheridan, WY 82801
-            </p>
+            <p class="text-sm max-w-xs mb-4">Registered Office:<br>75 E 3rd St, Ste 7<br>Sheridan, WY 82801</p>
             <div class="text-xs text-gray-500">
                 D-U-N-S: 119478037<br>
-                <a href="https://wyobiz.wyo.gov/Business/FilingDetails.aspx?eFNum=196038014227126004245172030113091158227120026048"
-                   target="_blank" class="hover:text-neo-black hover:bg-neo-yellow transition-colors">
-                    Wyoming Business Reg.
-                </a>
+                <a href="https://wyobiz.wyo.gov/Business/FilingDetails.aspx?eFNum=196038014227126004245172030113091158227120026048" target="_blank" rel="noopener noreferrer" class="hover:text-neo-black hover:bg-neo-yellow transition-colors">Wyoming Business Reg.</a>
             </div>
         </div>
-
         <div>
             <div class="font-bold uppercase border-b-2 border-neo-black mb-4 inline-block">Legal</div>
             <ul class="space-y-2 text-sm">
-                <li><a href="#about" onclick="navigateTo('about')" class="hover:bg-neo-yellow px-1">About</a></li>
-                <li><a href="#terms" onclick="navigateTo('terms')" class="hover:bg-neo-yellow px-1">Terms of Service</a>
-                </li>
-                <li><a href="#privacy" onclick="navigateTo('privacy')" class="hover:bg-neo-yellow px-1">Privacy
-                    Policy</a></li>
+                <li><a href="/about/" class="hover:bg-neo-yellow px-1">About</a></li>
+                <li><a href="/terms/" class="hover:bg-neo-yellow px-1">Terms of Service</a></li>
+                <li><a href="/privacy/" class="hover:bg-neo-yellow px-1">Privacy Policy</a></li>
             </ul>
         </div>
     </div>
-
-    <div class="max-w-7xl mx-auto text-center font-mono text-xs pt-8 border-t-2 border-dashed border-neo-black">
-        © 2026 Frostwood Labs, LLC. All rights reserved.
-    </div>
+    <div class="max-w-7xl mx-auto text-center font-mono text-xs pt-8 border-t-2 border-dashed border-neo-black">© 2026 Frostwood Labs, LLC. All rights reserved.</div>
 </footer>
 
-<script>
-    function setupLegalDropdown() {
-        const dropdown = document.getElementById('legal-dropdown');
-        const toggle = document.getElementById('legal-toggle');
-        const menu = document.getElementById('legal-menu');
-        if (!dropdown || !toggle || !menu) return;
-
-        let closeTimeout = null;
-
-        const cancelClose = () => {
-            if (closeTimeout) {
-                clearTimeout(closeTimeout);
-                closeTimeout = null;
-            }
-        };
-
-        const closeMenu = () => {
-            cancelClose();
-            menu.classList.add('hidden');
-            toggle.setAttribute('aria-expanded', 'false');
-        };
-
-        const scheduleClose = () => {
-            cancelClose();
-            closeTimeout = setTimeout(closeMenu, 250);
-        };
-
-        const openMenu = () => {
-            menu.classList.remove('hidden');
-            toggle.setAttribute('aria-expanded', 'true');
-        };
-
-        toggle.addEventListener('click', (event) => {
-            event.stopPropagation();
-            const isOpen = !menu.classList.contains('hidden');
-            if (isOpen) closeMenu(); else openMenu();
-        });
-
-        dropdown.addEventListener('mouseenter', () => {
-            cancelClose();
-            openMenu();
-        });
-        dropdown.addEventListener('mouseleave', scheduleClose);
-
-        menu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => closeMenu());
-        });
-
-        document.addEventListener('click', (event) => {
-            if (!dropdown.contains(event.target)) {
-                closeMenu();
-            }
-        });
-    }
-
-    // SPA Logic
-    function navigateTo(viewId, sectionId = null, pushState = true) {
-        // Hide all sections
-        document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-
-        // Show requested view
-        const view = document.getElementById('view-' + viewId);
-        if (view) {
-            view.classList.add('active');
-            if (!sectionId) window.scrollTo(0, 0); // avoid top jump when deep-linking within home
-        }
-
-        // If a specific section anchor is requested within home, scroll to it
-        if (sectionId && viewId === 'home') {
-            setTimeout(() => {
-                const element = document.getElementById(sectionId);
-                if (element) {
-                    element.scrollIntoView({behavior: 'smooth'});
-                }
-            }, 50);
-        }
-
-        // Update browser history
-        if (pushState) {
-            const hash = viewId === 'home' ? '' : '#' + viewId;
-            history.pushState({ view: viewId }, '', hash || window.location.pathname);
-        }
-    }
-
-    // Handle browser back/forward buttons
-    window.addEventListener('popstate', (event) => {
-        if (event.state && event.state.view) {
-            navigateTo(event.state.view, null, false);
-        } else {
-            const hash = window.location.hash.replace('#', '');
-            if (hash === 'terms') navigateTo('terms', null, false);
-            else if (hash === 'privacy') navigateTo('privacy', null, false);
-            else if (hash === 'about') navigateTo('about', null, false);
-            else navigateTo('home', null, false);
-        }
-    });
-
-    function toggleMobileMenu() {
-        document.getElementById('mobile-menu').classList.toggle('hidden');
-    }
-
-    // Handle initial load based on Hash
-    window.addEventListener('DOMContentLoaded', () => {
-        setupLegalDropdown();
-
-        const hash = window.location.hash.replace('#', '');
-        if (hash === 'terms') navigateTo('terms');
-        else if (hash === 'privacy') navigateTo('privacy');
-        else if (hash === 'about') navigateTo('about');
-        else navigateTo('home');
-    });
-</script>
+<script>(function(){var m={about:'/about/',terms:'/terms/',privacy:'/privacy/'};var h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();</script>
 </body>
 </html>

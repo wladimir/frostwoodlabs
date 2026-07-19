@@ -1,0 +1,13 @@
+{
+  "name": "frostwoodlabs.com",
+  "private": true,
+  "scripts": {
+    "build": "bash build.sh",
+    "build:css": "tailwindcss -i assets/site.src.css -o dist/assets/site.css --minify",
+    "validate": "html-validate \"dist/**/*.html\""
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19",
+    "html-validate": "^9.7.1"
+  }
+}
