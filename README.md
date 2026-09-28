@@ -18,13 +18,11 @@ python3 -m http.server -d dist
 
 Deployment runs through GitHub Actions on pushes to `main`. Pull requests run the build and HTML validation without deploying.
 
-> TODO: Generate and commit `package-lock.json` with `npm install` before enabling the workflow; its `npm ci` step requires the lockfile.
-
 ## Files
 
 - `index.html`, `about/`, `terms/`, `privacy/`, `404.html`: author HTML pages
 - `assets/site.src.css`: Tailwind input, self-hosted font declarations, and custom styles
-- `assets/site.js`: shared navigation and marquee behavior
+- `assets/site.js`: shared navigation behavior
 - `assets/fonts/`: self-hosted Inter and JetBrains Mono files
 - `tailwind.config.js`, `build.sh`: production build configuration
 - `sitemap.xml`, `robots.txt`, `CNAME`: search-engine and GitHub Pages configuration
