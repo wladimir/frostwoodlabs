@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Adoption &amp; Production Engineering | Frostwood Labs</title>
-    <meta name="description" content="I help teams ship AI on the code they already run. 18+ years of backends in fintech, e-commerce, and data-heavy systems.">
+    <title>Backend &amp; Distributed Systems | Frostwood Labs</title>
+    <meta name="description" content="Quiet backends for loud traffic. Principal-led Go and JVM engineering for Series A–C SaaS, fintech, and AI teams.">
     <link rel="canonical" href="https://frostwoodlabs.com/">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,18 +14,23 @@
     <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
     <link rel="stylesheet" href="/assets/site.css">
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-var-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-var-latin-ext.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jetbrainsmono-var-latin.woff2" crossorigin>
     <meta property="og:site_name" content="Frostwood Labs">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://frostwoodlabs.com/">
-    <meta property="og:title" content="AI Adoption &amp; Production Engineering | Frostwood Labs">
-    <meta property="og:description" content="I help teams ship AI on the code they already run. 18+ years of backends in fintech, e-commerce, and data-heavy systems.">
+    <meta property="og:title" content="Backend &amp; Distributed Systems | Frostwood Labs">
+    <meta property="og:description" content="Principal-led Go and JVM engineering for Series A–C SaaS, fintech, and AI teams. Billing pipelines, payment rails, and fault-tolerant distributed backends.">
     <meta property="og:image" content="https://frostwoodlabs.com/og-image.png">
+    <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Frostwood Labs: Put AI to work in production.">
+    <meta property="og:image:alt" content="Frostwood Labs: Quiet backends for loud traffic.">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Backend &amp; Distributed Systems | Frostwood Labs">
+    <meta name="twitter:description" content="Principal-led Go and JVM engineering for Series A–C SaaS, fintech, and AI teams. Billing pipelines, payment rails, and fault-tolerant distributed backends.">
     <meta name="twitter:image" content="https://frostwoodlabs.com/og-image.png">
+    <meta name="twitter:image:alt" content="Frostwood Labs: Quiet backends for loud traffic.">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -35,14 +40,36 @@
       "url": "https://frostwoodlabs.com/",
       "logo": "https://frostwoodlabs.com/apple-touch-icon.png",
       "image": "https://frostwoodlabs.com/og-image.png",
-      "description": "One-person studio helping engineering teams adopt AI in production, and building backends, platforms, and tools for fintech, e-commerce, and data-heavy systems.",
+      "description": "One-person backend engineering consultancy. 20 years in production across billing, payments, and distributed backends.",
       "email": "hello@frostwoodlabs.com",
       "telephone": "+13074522403",
-      "address": {"@type": "PostalAddress", "streetAddress": "75 E 3rd St, Ste 7", "addressLocality": "Sheridan", "addressRegion": "WY", "postalCode": "82801", "addressCountry": "US"},
-      "founder": {"@type": "Person", "name": "Vladimir Ćirković", "sameAs": ["https://www.linkedin.com/in/vcirkovic/"]},
-      "sameAs": ["https://www.linkedin.com/in/vcirkovic/"]
+      "areaServed": ["US", "EU", "UK"],
+      "serviceType": [
+        "Codebase and Architecture Audits",
+        "Backend Engineering",
+        "Technical Advisory"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "75 E 3rd St, Ste 7",
+        "addressLocality": "Sheridan",
+        "addressRegion": "WY",
+        "postalCode": "82801",
+        "addressCountry": "US"
+      },
+      "founder": {
+        "@type": "Person",
+        "@id": "https://vladimircirkovic.com/#person",
+        "name": "Vladimir Ćirković",
+        "url": "https://vladimircirkovic.com/",
+        "sameAs": [
+          "https://www.linkedin.com/in/vcirkovic/",
+          "https://github.com/wladimir"
+        ]
+      }
     }
     </script>
+    <script>(function(){var m={about:'/about/',terms:'/terms/',privacy:'/privacy/'};var h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();</script>
     <script src="/assets/site.js" defer></script>
 </head>
 <body class="font-body bg-white dark:bg-zinc-950 text-zinc-950 dark:text-zinc-200 selection:bg-blue-600 selection:text-white dark:selection:bg-blue-400 dark:selection:text-zinc-950 antialiased flex flex-col min-h-screen">
@@ -54,33 +81,40 @@
 
         <div class="hidden md:flex items-center gap-7">
             <a href="/#services" class="nav-link">Services</a>
-            <a href="/#how" class="nav-link">How I Work</a>
             <a href="/#stack" class="nav-link">Stack</a>
             <a href="/about/" class="nav-link">About</a>
-            <a href="/#contact" class="btn btn-primary px-4 py-2.5">Book a call</a>
+            <a href="/#contact" class="btn btn-primary px-4 py-2.5">Get in touch</a>
         </div>
 
-        <button id="mobile-menu-toggle" type="button" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden p-2.5 -mr-2.5">
+        <button id="mobile-menu-toggle" type="button" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden p-3 -mr-3">
             <svg class="w-5 h-5" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
         </button>
     </div>
 
     <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800 px-5 py-3 flex-col">
         <a href="/#services" class="block py-3 border-b border-zinc-200 dark:border-zinc-800 nav-link">Services</a>
-        <a href="/#how" class="block py-3 border-b border-zinc-200 dark:border-zinc-800 nav-link">How I Work</a>
         <a href="/#stack" class="block py-3 border-b border-zinc-200 dark:border-zinc-800 nav-link">Stack</a>
         <a href="/about/" class="block py-3 border-b border-zinc-200 dark:border-zinc-800 nav-link">About</a>
-        <a href="/#contact" class="btn btn-primary mt-3">Book a call</a>
+        <a href="/#contact" class="btn btn-primary w-full mt-3 mb-1">Get in touch</a>
     </div>
 </nav>
 
 <main id="main-content" class="pt-16 flex-1">
     <header class="px-5 md:px-8 max-w-6xl mx-auto pt-20 pb-16 md:pt-28 md:pb-24">
-        <h1 class="text-[clamp(2.75rem,7.5vw,5.25rem)] font-semibold tracking-[-0.035em] leading-[1.04] max-w-[20ch] mb-9">
-            Put AI to work in production.<span class="cursor" aria-hidden="true"></span>
-            <span class="block text-zinc-500 dark:text-zinc-400 mt-2">One senior engineer, inside your codebase.</span>
+        <p class="label mb-6"><span class="text-blue-600 dark:text-blue-400" aria-hidden="true">// </span>Backend &amp; Distributed Systems</p>
+        <h1 class="text-[clamp(2.5rem,6.4vw,4.75rem)] font-semibold tracking-[-0.035em] leading-[1.06] max-w-[16ch] mb-7">
+            Quiet backends for loud <span class="whitespace-nowrap">traffic.<span class="cursor" aria-hidden="true"></span></span>
         </h1>
-        <a href="#contact" class="btn btn-primary">Book a free first call</a>
+        <p class="text-lg md:text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed mb-6">
+            Principal-led Go and JVM engineering for Series A–C SaaS, fintech, and AI teams. Billing pipelines, payment rails, and fault-tolerant distributed backends.
+        </p>
+        <p class="font-mono text-xs uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400 mb-10">
+            <a href="/about/" class="text-zinc-950 dark:text-zinc-100 underline decoration-blue-600 dark:decoration-blue-400 underline-offset-4 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Vladimir Ćirković</a> · 20 years in production · CET (US-East overlap) · US LLC
+        </p>
+        <div class="flex flex-wrap gap-4">
+            <a href="#contact" class="btn btn-primary">Get in touch</a>
+            <a href="/about/" class="btn btn-ghost">About Vladimir</a>
+        </div>
     </header>
 
     <section id="services" class="scroll-mt-24 px-5 md:px-8 max-w-6xl mx-auto pb-20">
@@ -89,79 +123,46 @@
             <h2 class="font-mono text-sm uppercase tracking-[0.18em] whitespace-nowrap">Services</h2>
             <span class="flex-1 border-t border-zinc-200 dark:border-zinc-800" aria-hidden="true"></span>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-zinc-200 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-800">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-px bg-zinc-200 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-800">
             <article class="bg-white dark:bg-zinc-950 p-6">
-                <div class="flex items-center justify-between mb-5">
-                    <span class="font-mono text-sm text-blue-600 dark:text-blue-400">[01]</span>
-                    <span class="dur">2 to 4 weeks</span>
-                </div>
-                <h3 class="font-semibold tracking-[-0.015em] mb-2.5">Set up coding agents in your repo</h3>
-                <p class="text-sm text-zinc-600 dark:text-zinc-400">Context files, CI checks, and limits on what agents can touch.</p>
+                <p class="font-mono text-sm text-blue-600 dark:text-blue-400 mb-4">[01]</p>
+                <h3 class="font-semibold text-lg tracking-[-0.015em] mb-3">Codebase &amp; Architecture Audits</h3>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Read-only review of live backend systems for failure modes, bottlenecks, and migration risk. Delivered as a written report with prioritized fixes.</p>
             </article>
             <article class="bg-white dark:bg-zinc-950 p-6">
-                <div class="flex items-center justify-between mb-5">
-                    <span class="font-mono text-sm text-blue-600 dark:text-blue-400">[02]</span>
-                    <span class="dur">4 to 8 weeks</span>
-                </div>
-                <h3 class="font-semibold tracking-[-0.015em] mb-2.5">Build one AI feature for production</h3>
-                <p class="text-sm text-zinc-600 dark:text-zinc-400">Search, summaries, chatbots, or AI on the phone. Built for real traffic.</p>
+                <p class="font-mono text-sm text-blue-600 dark:text-blue-400 mb-4">[02]</p>
+                <h3 class="font-semibold text-lg tracking-[-0.015em] mb-3">Hands-On Backend Engineering</h3>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Billing, payment flows, APIs, event-driven services, and reliability fixes shipped directly inside your repository and CI.</p>
             </article>
             <article class="bg-white dark:bg-zinc-950 p-6">
-                <div class="flex items-center justify-between mb-5">
-                    <span class="font-mono text-sm text-blue-600 dark:text-blue-400">[03]</span>
-                    <span class="dur">1 to 2 weeks, fixed fee</span>
-                </div>
-                <h3 class="font-semibold tracking-[-0.015em] mb-2.5">AI readiness review</h3>
-                <p class="text-sm text-zinc-600 dark:text-zinc-400">Where AI pays off, where it burns money, and what to fix first.</p>
+                <p class="font-mono text-sm text-blue-600 dark:text-blue-400 mb-4">[03]</p>
+                <h3 class="font-semibold text-lg tracking-[-0.015em] mb-3">Technical Advisory</h3>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Architecture reviews, migration plans, and PR sign-off on high-risk backend and billing changes.</p>
             </article>
-        </div>
-    </section>
-
-    <section id="how" class="scroll-mt-24 px-5 md:px-8 max-w-6xl mx-auto pb-20">
-        <div class="flex items-center gap-4 mb-10">
-            <span class="font-mono text-sm text-blue-600 dark:text-blue-400">02</span>
-            <h2 class="font-mono text-sm uppercase tracking-[0.18em] whitespace-nowrap">How I Work</h2>
-            <span class="flex-1 border-t border-zinc-200 dark:border-zinc-800" aria-hidden="true"></span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-zinc-200 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-800">
-            <div class="bg-white dark:bg-zinc-950 p-6">
-                <h3 class="font-semibold mb-2">No handoffs</h3>
-                <p class="text-sm text-zinc-600 dark:text-zinc-400">You work with the person writing the code.</p>
-            </div>
-            <div class="bg-white dark:bg-zinc-950 p-6">
-                <h3 class="font-semibold mb-2">Every line read</h3>
-                <p class="text-sm text-zinc-600 dark:text-zinc-400">Nothing ships that I haven't reviewed.</p>
-            </div>
-            <div class="bg-white dark:bg-zinc-950 p-6">
-                <h3 class="font-semibold mb-2">Inside your codebase</h3>
-                <p class="text-sm text-zinc-600 dark:text-zinc-400">Your repo, your conventions, your review process.</p>
-            </div>
-            <div class="bg-white dark:bg-zinc-950 p-6">
-                <h3 class="font-semibold mb-2">Production scars</h3>
-                <p class="text-sm text-zinc-600 dark:text-zinc-400">18+ years in production. 2 AM pages, billing edge cases, painful migrations.</p>
-            </div>
         </div>
     </section>
 
     <section id="stack" class="scroll-mt-24 px-5 md:px-8 max-w-6xl mx-auto pb-20">
         <div class="flex items-center gap-4 mb-10">
-            <span class="font-mono text-sm text-blue-600 dark:text-blue-400">03</span>
+            <span class="font-mono text-sm text-blue-600 dark:text-blue-400">02</span>
             <h2 class="font-mono text-sm uppercase tracking-[0.18em] whitespace-nowrap">Stack</h2>
             <span class="flex-1 border-t border-zinc-200 dark:border-zinc-800" aria-hidden="true"></span>
         </div>
-        <p class="border border-zinc-200 dark:border-zinc-800 p-6 font-mono text-sm tracking-[0.04em] text-zinc-600 dark:text-zinc-400">Go <span class="text-blue-600 dark:text-blue-400">/</span> Java <span class="text-blue-600 dark:text-blue-400">/</span> Scala <span class="text-blue-600 dark:text-blue-400">/</span> Kotlin <span class="text-blue-600 dark:text-blue-400">/</span> TypeScript <span class="text-blue-600 dark:text-blue-400">/</span> PostgreSQL <span class="text-blue-600 dark:text-blue-400">/</span> Kafka <span class="text-blue-600 dark:text-blue-400">/</span> Kubernetes <span class="text-blue-600 dark:text-blue-400">/</span> AWS <span class="text-blue-600 dark:text-blue-400">/</span> GCP</p>
+        <p class="border border-zinc-200 dark:border-zinc-800 p-6 font-mono text-sm tracking-[0.04em] text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Go <span class="text-blue-600 dark:text-blue-400" aria-hidden="true">/</span> Java <span class="text-blue-600 dark:text-blue-400" aria-hidden="true">/</span> Scala <span class="text-blue-600 dark:text-blue-400" aria-hidden="true">/</span> Kotlin <span class="text-blue-600 dark:text-blue-400" aria-hidden="true">/</span> PostgreSQL <span class="text-blue-600 dark:text-blue-400" aria-hidden="true">/</span> MySQL <span class="text-blue-600 dark:text-blue-400" aria-hidden="true">/</span> Kafka <span class="text-blue-600 dark:text-blue-400" aria-hidden="true">/</span> RabbitMQ <span class="text-blue-600 dark:text-blue-400" aria-hidden="true">/</span> Stripe <span class="text-blue-600 dark:text-blue-400" aria-hidden="true">/</span> Kubernetes <span class="text-blue-600 dark:text-blue-400" aria-hidden="true">/</span> AWS <span class="text-blue-600 dark:text-blue-400" aria-hidden="true">/</span> GCP
+        </p>
     </section>
 
     <section id="contact" class="scroll-mt-24 px-5 md:px-8 max-w-6xl mx-auto pb-24">
         <div class="flex items-center gap-4 mb-10">
-            <span class="font-mono text-sm text-blue-600 dark:text-blue-400">04</span>
-            <h2 class="font-mono text-sm uppercase tracking-[0.18em] whitespace-nowrap">Contact</h2>
+            <span class="font-mono text-sm text-blue-600 dark:text-blue-400">03</span>
+            <span class="font-mono text-sm uppercase tracking-[0.18em] whitespace-nowrap">Contact</span>
             <span class="flex-1 border-t border-zinc-200 dark:border-zinc-800" aria-hidden="true"></span>
         </div>
-        <h3 class="text-[1.9rem] font-semibold tracking-[-0.03em] mb-3">Tell me what you're building.</h3>
-        <p class="text-zinc-600 dark:text-zinc-400 mb-8">The first call is free. I reply within a day.</p>
+        <h2 class="text-[1.9rem] font-semibold tracking-[-0.03em] mb-3">Tell me what you're working on.</h2>
+        <p class="text-zinc-600 dark:text-zinc-400 mb-8 max-w-2xl">Send a short note on your stack and the problem. I reply within one business day.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-zinc-200 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-800">
-            <a href="mailto:hello@frostwoodlabs.com" class="bg-white dark:bg-zinc-950 p-6 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors">
+            <a href="mailto:hello@frostwoodlabs.com?subject=Engineering%20Inquiry" class="bg-white dark:bg-zinc-950 p-6 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors">
                 <p class="label mb-2">Email</p>
                 <p class="font-mono text-base md:text-lg">hello@frostwoodlabs.com</p>
             </a>
@@ -190,7 +191,7 @@
         <div>
             <p class="label mb-4">Company</p>
             <p class="font-mono text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">D-U-N-S: 119478037<br>
-                <a href="https://wyobiz.wyo.gov/Business/FilingDetails.aspx?eFNum=196038014227126004245172030113091158227120026048" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Wyoming Business Reg.</a>
+                <a href="https://wyobiz.wyo.gov/Business/FilingDetails.aspx?eFNum=196038014227126004245172030113091158227120026048" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Wyoming Business Reg.<span class="sr-only"> (opens in new tab)</span></a>
             </p>
         </div>
     </div>
@@ -198,7 +199,5 @@
         <p class="max-w-6xl mx-auto px-5 md:px-8 py-5 font-mono text-sm text-zinc-500 dark:text-zinc-400">© 2026 Frostwood Labs, LLC. All rights reserved.</p>
     </div>
 </footer>
-
-<script>(function(){var m={about:'/about/',terms:'/terms/',privacy:'/privacy/'};var h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();</script>
 </body>
 </html>
